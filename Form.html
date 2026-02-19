@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="top">
+    <div class="brand">
+      <h1>Form Builder</h1>
+      <p>Drag fields • Configure • Validate • Submit</p>
+    </div>
+
+    <div class="top-actions">
+      <button id="exportBtn" class="btn ghost">Export JSON</button>
+      <button id="resetBtn" class="btn danger">Reset</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- TOOLBOX -->
+    <aside class="panel">
+      <h2 class="panel-title">Toolbox</h2>
+
+      <div class="toolbox">
+        <div class="tool" draggable="true" data-type="text">Text</div>
+        <div class="tool" draggable="true" data-type="email">Email</div>
+        <div class="tool" draggable="true" data-type="number">Number</div>
+        <div class="tool" draggable="true" data-type="password">Password</div>
+        <div class="tool" draggable="true" data-type="textarea">Textarea</div>
+        <div class="tool" draggable="true" data-type="select">Select</div>
+        <div class="tool" draggable="true" data-type="checkbox">Checkbox</div>
+        <div class="tool" draggable="true" data-type="radio">Radio</div>
+        <div class="tool" draggable="true" data-type="date">Date</div>
+      </div>
+
+      <div class="hint">
+        <p><b>Tip:</b> Drag any field into the form area.</p>
+        <p>Then click the field to configure validation rules.</p>
+      </div>
+    </aside>
+
+    <!-- BUILDER -->
+    <section class="panel builder">
+      <h2 class="panel-title">Build Form</h2>
+
+      <div id="dropArea" class="drop-area">
+        <div class="empty">
+          Drop fields here ✨
+        </div>
+      </div>
+
+      <div class="builder-actions">
+        <button id="previewBtn" class="btn primary">Preview Form</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <aside class="panel settings">
+      <h2 class="panel-title">Field Settings</h2>
+
+      <div id="settingsEmpty" class="settings-empty">
+        Select a field to edit settings.
+      </div>
+
+      <form id="settingsForm" class="settings-form hidden">
+        <label>
+          Label
+          <input id="setLabel" type="text" placeholder="Example: Full Name" />
+        </label>
+
+        <label>
+          Placeholder
+          <input id="setPlaceholder" type="text" placeholder="Example: Enter name..." />
+        </label>
+
+        <label class="row">
+          <input id="setRequired" type="checkbox" />
+          Required
+        </label>
+
+        <div id="numRules" class="group hidden">
+          <label>
+            Min Value
+            <input id="setMin" type="number" />
+          </label>
+
+          <label>
+            Max Value
+            <input id="setMax" type="number" />
+          </label>
+        </div>
+
+        <div id="textRules" class="group hidden">
+          <label>
+            Min Length
+            <input id="setMinLen" type="number" />
+          </label>
+
+          <label>
+            Max Length
+            <input id="setMaxLen" type="number" />
+          </label>
+
+          <label>
+            Pattern (Regex)
+            <input id="setPattern" type="text" placeholder="Example: ^[A-Za-z ]+$" />
+          </label>
+        </div>
+
+        <div id="optionsRules" class="group hidden">
+          <label>
+            Options (comma separated)
+            <input id="setOptions" type="text" placeholder="Example: India, USA, UK" />
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button type="button" id="deleteFieldBtn" class="btn danger">Delete Field</button>
+          <button type="button" id="saveFieldBtn" class="btn primary">Save</button>
+        </div>
+      </form>
+    </aside>
+
+  </main>
+
+  <!-- PREVIEW MODAL -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Form Preview</h3>
+        <button id="closeModal" class="x">✕</button>
+      </div>
+
+      <form id="previewForm" class="preview-form" novalidate></form>
+
+      <div class="modal-actions">
+        <button id="submitPreview" class="btn primary">Submit</button>
+      </div>
+
+      <div id="previewMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
